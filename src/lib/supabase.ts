@@ -88,6 +88,98 @@ export type Database = {
         };
         Update: Partial<Database['public']['Tables']['mentorship_groups']['Insert']>;
       };
+      mentorship_resources: {
+        Row: {
+          id: string;
+          group_id: string;
+          title: string;
+          description: string | null;
+          url: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          title: string;
+          description?: string | null;
+          url?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['mentorship_resources']['Insert']>;
+      };
+      mentorship_webinars: {
+        Row: {
+          id: string;
+          group_id: string;
+          title: string;
+          description: string | null;
+          start_time: string | null;
+          end_time: string | null;
+          join_url: string | null;
+          recording_url: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          title: string;
+          description?: string | null;
+          start_time?: string | null;
+          end_time?: string | null;
+          join_url?: string | null;
+          recording_url?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['mentorship_webinars']['Insert']>;
+      };
+      mentorship_announcements: {
+        Row: {
+          id: string;
+          group_id: string;
+          title: string;
+          body: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          title: string;
+          body?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['mentorship_announcements']['Insert']>;
+      };
+      mentorship_events: {
+        Row: {
+          id: string;
+          group_id: string;
+          name: string;
+          description: string | null;
+          location: string | null;
+          start_time: string | null;
+          end_time: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          name: string;
+          description?: string | null;
+          location?: string | null;
+          start_time?: string | null;
+          end_time?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['mentorship_events']['Insert']>;
+      };
       donations: {
         Row: {
           id: string;
