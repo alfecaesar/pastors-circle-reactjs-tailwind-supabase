@@ -191,3 +191,4 @@ $$;
 
 GRANT EXECUTE ON FUNCTION create_direct_chat(partner_id uuid) TO authenticated;
 
+

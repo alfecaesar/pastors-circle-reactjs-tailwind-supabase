@@ -184,3 +184,4 @@ CREATE INDEX IF NOT EXISTS idx_mentorship_announcements_group_id ON mentorship_a
 CREATE INDEX IF NOT EXISTS idx_mentorship_events_group_id ON mentorship_events(group_id);
 
 
+

@@ -3,6 +3,7 @@ import { User, Church, MapPin, Briefcase, Award } from 'lucide-react';
 interface PastorProfileProps {
   profile: {
     full_name: string;
+    email?: string | null;
     church_name: string | null;
     denomination: string | null;
     years_in_ministry: number;
@@ -36,6 +37,17 @@ export default function PastorProfile({ profile }: PastorProfileProps) {
             </h3>
 
             <div className="space-y-1 text-sm text-slate-600">
+              {profile.email && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                    Email
+                  </span>
+                  <span className="text-xs text-slate-600 truncate">
+                    {profile.email}
+                  </span>
+                </div>
+              )}
+
               {profile.church_name && (
                 <div className="flex items-center gap-2">
                   <Church className="w-4 h-4" />

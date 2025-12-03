@@ -13,6 +13,7 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
     full_name: '',
+    email: '',
     church_name: '',
     denomination: '',
     years_in_ministry: 0,
@@ -36,7 +37,16 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
       .maybeSingle();
 
     if (data) {
-      setFormData(data);
+      setFormData({
+        ...formData,
+        ...data,
+        email: user.email ?? data.email ?? '',
+      });
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        email: user.email ?? '',
+      }));
     }
   };
 
@@ -52,6 +62,7 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
       .upsert({
         id: user.id,
         ...formData,
+        email: user.email ?? formData.email,
       });
 
     if (error) {
@@ -106,6 +117,18 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
             )}
 
             <div className="grid md:grid-cols-2 gap-6">
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  value={user?.email ?? formData.email}
+                  disabled
+                  className="w-full px-4 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-500 cursor-not-allowed"
+                />
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">
                   Full Name *

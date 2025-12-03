@@ -10,3 +10,4 @@ ALTER TABLE pastor_chat_participants
 ADD CONSTRAINT pastor_chat_participants_profile_fk
 FOREIGN KEY (user_id) REFERENCES pastor_profiles(id) ON DELETE CASCADE;
 
+

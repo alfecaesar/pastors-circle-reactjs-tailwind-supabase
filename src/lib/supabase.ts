@@ -12,6 +12,7 @@ export type Database = {
         Row: {
           id: string;
           full_name: string;
+          email: string | null;
           church_name: string | null;
           denomination: string | null;
           years_in_ministry: number;
@@ -22,7 +23,10 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['pastor_profiles']['Row'], 'created_at' | 'updated_at'>;
+        Insert: Omit<
+          Database['public']['Tables']['pastor_profiles']['Row'],
+          'created_at' | 'updated_at'
+        >;
         Update: Partial<Database['public']['Tables']['pastor_profiles']['Insert']>;
       };
       forums: {
