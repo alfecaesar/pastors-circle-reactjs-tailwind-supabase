@@ -7,6 +7,7 @@ import Dashboard from './components/Dashboard';
 import LandingPage from './components/LandingPage';
 import Footer from './components/Footer';
 import { PrivacyPolicy, TermsOfService } from './components/PolicyPages';
+import ChatWidget from './components/ChatWidget';
 
 function AppContent() {
   const { user, loading: authLoading } = useAuth();
@@ -89,6 +90,7 @@ function AppContent() {
     <>
       <Dashboard />
       <Footer />
+      <ChatWidget />
     </>
   );
 }

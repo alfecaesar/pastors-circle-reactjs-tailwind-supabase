@@ -35,6 +35,16 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          is_private?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['forums']['Insert']>;
       };
       forum_posts: {
         Row: {
@@ -46,6 +56,16 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
+        Insert: {
+          id?: string;
+          forum_id: string;
+          author_id: string;
+          title: string;
+          content: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['forum_posts']['Insert']>;
       };
       mentorship_groups: {
         Row: {
@@ -57,6 +77,16 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
+        Insert: {
+          id?: string;
+          name: string;
+          description?: string | null;
+          max_members?: number;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['mentorship_groups']['Insert']>;
       };
       donations: {
         Row: {
@@ -69,6 +99,72 @@ export type Database = {
           message: string | null;
           created_at: string;
         };
+        Insert: {
+          id?: string;
+          donor_id?: string | null;
+          amount: number;
+          currency?: string;
+          status?: string;
+          payment_method?: string | null;
+          message?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['donations']['Insert']>;
+      };
+      pastor_chats: {
+        Row: {
+          id: string;
+          created_by: string | null;
+          is_group: boolean;
+          last_message_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          created_by?: string | null;
+          is_group?: boolean;
+          last_message_at?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['pastor_chats']['Insert']>;
+      };
+      pastor_chat_participants: {
+        Row: {
+          id: string;
+          thread_id: string;
+          user_id: string;
+          joined_at: string;
+        };
+        Insert: {
+          id?: string;
+          thread_id: string;
+          user_id: string;
+          joined_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['pastor_chat_participants']['Insert']>;
+      };
+      pastor_chat_messages: {
+        Row: {
+          id: string;
+          thread_id: string;
+          sender_id: string;
+          content: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          thread_id: string;
+          sender_id: string;
+          content: string;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['pastor_chat_messages']['Insert']>;
+      };
+    };
+    Functions: {
+      create_direct_chat: {
+        Args: { partner_id: string };
+        Returns: string;
       };
     };
   };
