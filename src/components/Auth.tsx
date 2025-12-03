@@ -8,11 +8,13 @@ export default function Auth() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState('');
   const { signIn, signUp } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setLoading(true);
 
     const { error } = isSignUp
@@ -21,6 +23,12 @@ export default function Auth() {
 
     if (error) {
       setError(error.message);
+    } else if (isSignUp) {
+      setSuccess(
+        'Sign up successful. Please check your email to confirm your account, then sign in.'
+      );
+      setIsSignUp(false);
+      setPassword('');
     }
     setLoading(false);
   };
@@ -46,6 +54,12 @@ export default function Auth() {
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
                 {error}
+              </div>
+            )}
+
+            {success && (
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg text-sm">
+                {success}
               </div>
             )}
 
